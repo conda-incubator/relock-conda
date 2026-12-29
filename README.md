@@ -1,18 +1,17 @@
 # relock-conda
-[![tests](https://github.com/conda-incubator/relock-conda/actions/workflows/tests.yml/badge.svg)](https://github.com/conda-incubator/relock-conda/actions/workflows/tests.yml) [![test-command](https://github.com/conda-incubator/relock-conda/actions/workflows/test-command.yml/badge.svg)](https://github.com/conda-incubator/relock-conda/actions/workflows/test-command.yml) [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/conda-incubator/relock-conda/main.svg)](https://results.pre-commit.ci/latest/github/conda-incubator/relock-conda/main)
+
+[![tests](https://github.com/conda-incubator/relock-conda/actions/workflows/tests.yml/badge.svg)](https://github.com/conda-incubator/relock-conda/actions/workflows/tests.yml) [![pre-commit.ci status](https://results.pre-commit.ci/badge/github/conda-incubator/relock-conda/main.svg)](https://results.pre-commit.ci/latest/github/conda-incubator/relock-conda/main)
 
 GitHub action to relock conda environments using conda-lock
 
 This action runs [conda-lock](https://github.com/conda/conda-lock) to relock a conda environment. Some features include
 
-- responding to comments on PRs to relock the environment (comment with `/relock-conda` to trigger)
 - running on a schedule to relock the environment
 - customization of which package version updates trigger a relock
 
 ## Usage
 
 - [GitHub Actions Configuration](#github-actions-configuration)
-- [`/relock-conda` Slash Command](#relock-conda-slash-command)
 
 ### GitHub Actions Configuration
 
@@ -22,7 +21,6 @@ Add a GitHub Actions workflow file like this one:
 name: relock conda
 on:
   workflow_dispatch:
-  issue_comment:
 
 jobs:
   test:
@@ -93,7 +91,3 @@ jobs:
 ```
 
 See the [action.yml](action.yml) for details on possible inputs and options.
-
-### `/relock-conda` Slash Command
-
-To trigger relocking of the env on an open PR, put `/relock-conda` in a comment on the PR. If you want to forcibly relock every package, add the `--force` option to the command via `/relock-conda --force`.
